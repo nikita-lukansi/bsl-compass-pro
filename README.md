@@ -7,6 +7,7 @@
 [![CI](https://github.com/nikita-lukansi/bsl-compass-pro/actions/workflows/ci.yml/badge.svg)](https://github.com/nikita-lukansi/bsl-compass-pro/actions/workflows/ci.yml)
 [![License: AGPL v3](https://img.shields.io/badge/License-AGPL%20v3-blue.svg)](LICENSE.md)
 [![Docker image: GHCR](https://img.shields.io/badge/docker%20image-ghcr.io%2Fnikita--lukansi%2Fbsl--compass--pro-2496ED.svg)](https://github.com/nikita-lukansi/bsl-compass-pro/pkgs/container/bsl-compass-pro)
+[![OpenYellow](https://openyellow.openintegrations.dev/data/badges/1471245480.svg)](https://openyellow.org/grid?filter=top&repo=1471245480)
 
 **MCP-сервер для полноценной и качественной разведки конфигурации.**
 Инструмент индексирует xml-выгрузки конфигурации. Позволяет получать
