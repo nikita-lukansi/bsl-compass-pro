@@ -1,12 +1,18 @@
+<p align="center">
+  <img src="panel/public/logo.jpg" alt="BSL Compass" width="200">
+</p>
+
 # BSL Compass Pro
 
 [![CI](https://github.com/nikita-lukansi/bsl-compass-pro/actions/workflows/ci.yml/badge.svg)](https://github.com/nikita-lukansi/bsl-compass-pro/actions/workflows/ci.yml)
 [![License: AGPL v3](https://img.shields.io/badge/License-AGPL%20v3-blue.svg)](LICENSE.md)
 [![Docker image: GHCR](https://img.shields.io/badge/docker%20image-ghcr.io%2Fnikita--lukansi%2Fbsl--compass--pro-2496ED.svg)](https://github.com/nikita-lukansi/bsl-compass-pro/pkgs/container/bsl-compass-pro)
 
-**MCP-сервер для ИИ-агентов по 1С 8.3.** Агент разговаривает с кодом
-конфигурации и живой базой напрямую — без дампов, скармливаемых чату.
-67 тулов · 653 000+ методов в индексе · медиана код-тула 1–5 мс.
+**MCP-сервер для полноценной и качественной разведки конфигурации.**
+Инструмент индексирует xml-выгрузки конфигурации. Позволяет получать
+качественную информацию по конфигурации и экономить токены при работе
+с выгрузками конфигураций. Агент разговаривает с кодом конфигурации
+и живой базой напрямую.
 
 **Статус: ранняя версия (0.1.0).** Интерфейсы могут меняться. Заводи
 issues — обратная связь решает, что чинить первым.
@@ -52,7 +58,8 @@ Claude Code: `claude mcp add --transport http compass http://127.0.0.1:8240/mcp`
   офлайн-обмен обезличивает строки.
 - **Семантический поиск** — «найди, где считается себестоимость» —
   по векторам в Qdrant. Опционально: без него всё работает.
-- **Справка ИТС** — агент ищет и читает статьи ИТС прямо из чата.
+- **Документация конфигурации** — агент ищет и читает справку
+  конфигурации и статьи ИТС прямо из чата.
 - **Панель** — реестр конфигураций, сборки, журнал вызовов, бэкапы. Vue.
 
 Подробнее: [docs/TOOLS.md](docs/TOOLS.md) — все 67 тулов с примерами.
@@ -84,9 +91,8 @@ Claude Code: `claude mcp add --transport http compass http://127.0.0.1:8240/mcp`
 
 ## Как работает
 
-- **Индекс.** Выгрузку конфигурации разбирает Rust-индексатор
-  [gyrfalcon](https://github.com/aleksandrgradoboev-svg/gyrfalcon)
-  в SQLite: методы, реквизиты, граф вызовов.
+- **Индекс.** Выгрузка конфигурации разбирается в SQLite: методы,
+  реквизиты, граф вызовов.
 - **Семантика.** Карточки методов превращаются в векторы и складываются
   в Qdrant. Опционально.
 - **Живая база.** Обработка «КомпасРантайм» в рабочей базе: офлайн-обмен
